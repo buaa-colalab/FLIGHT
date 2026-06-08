@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Think Like a Pilot: Fine-Grained Long-Horizon UAV Navigation</title>
+    <meta
+      name="description"
+      content="FLIGHT is a fine-grained long-horizon instruction-guided benchmark for hybrid UAV navigation and reasoning, paired with FLIGHT VLA, an asynchronous fast-slow vision-language-action framework."
+    >
+    <meta property="og:title" content="Think Like a Pilot: Fine-Grained Long-Horizon UAV Navigation">
+    <meta
+      property="og:description"
+      content="A benchmark and asynchronous VLA framework for fine-grained long-horizon UAV navigation and reasoning."
+    >
+    <meta property="og:image" content="assets/overview.png">
+    <style>
+      :root {
+        --ink: #17202a;
+        --muted: #5d6b7a;
+        --line: #dfe6ee;
+        --paper: #ffffff;
+        --wash: #f6f8fb;
+        --navy: #254c9a;
+        --cyan: #0d8f95;
+        --orange: #e8752f;
+        --green: #27824f;
+        --shadow: 0 20px 70px rgba(23, 32, 42, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      figure {
+        margin: 0;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid rgba(223, 230, 238, 0.86);
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav {
+        width: min(1180px, calc(100% - 36px));
+        height: 66px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 780;
+        letter-spacing: 0;
+        text-decoration: none;
+      }
+
+      .brand img {
+        width: 34px;
+        height: 34px;
+        object-fit: contain;
+      }
+
+      .navlinks {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .navlinks a {
+        text-decoration: none;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+        background:
+          linear-gradient(135deg, rgba(37, 76, 154, 0.08), rgba(13, 143, 149, 0.08) 46%, rgba(232, 117, 47, 0.11)),
+          var(--paper);
+      }
+
+      .hero-inner {
+        width: min(1180px, calc(100% - 36px));
+        min-height: min(760px, calc(100vh - 66px));
+        margin: 0 auto;
+        padding: 34px 0 24px;
+        display: grid;
+        align-content: center;
+        gap: 18px;
+      }
+
+      .eyebrow {
+        margin: 0 0 14px;
+        color: var(--cyan);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 980px;
+        margin: 0;
+        font-size: clamp(40px, 7vw, 78px);
+        line-height: 0.96;
+        letter-spacing: 0;
+      }
+
+      .subtitle {
+        max-width: 850px;
+        margin: 22px 0 0;
+        color: #344150;
+        font-size: clamp(17px, 2vw, 21px);
+      }
+
+      .authors {
+        max-width: 920px;
+        margin: 20px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .button {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 16px;
+        background: var(--paper);
+        color: var(--ink);
+        font-weight: 760;
+        text-decoration: none;
+        box-shadow: 0 8px 24px rgba(23, 32, 42, 0.07);
+      }
+
+      .button.primary {
+        border-color: transparent;
+        background: var(--navy);
+        color: #fff;
+      }
+
+      .hero-figure {
+        overflow: hidden;
+        border: 1px solid rgba(223, 230, 238, 0.95);
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-figure img {
+        width: 100%;
+        max-height: 220px;
+        object-fit: contain;
+      }
+
+      main section {
+        padding: 82px 0;
+      }
+
+      main section:nth-child(even) {
+        background: var(--wash);
+      }
+
+      .wrap {
+        width: min(1180px, calc(100% - 36px));
+        margin: 0 auto;
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 0.78fr) minmax(280px, 0.52fr);
+        gap: 46px;
+        align-items: end;
+        margin-bottom: 34px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(30px, 4vw, 48px);
+        line-height: 1.04;
+        letter-spacing: 0;
+      }
+
+      .lede {
+        margin: 0;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid.two > div {
+        min-width: 0;
+        overflow-x: auto;
+      }
+
+      .card {
+        min-height: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 22px;
+        background: var(--paper);
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 19px;
+        line-height: 1.24;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .stat {
+        border-top: 4px solid var(--cyan);
+      }
+
+      .stat:nth-child(2) {
+        border-top-color: var(--orange);
+      }
+
+      .stat:nth-child(3) {
+        border-top-color: var(--green);
+      }
+
+      .metric {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--ink);
+        font-size: 36px;
+        font-weight: 850;
+        line-height: 1;
+      }
+
+      .figure {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .figure.pad {
+        padding: 14px;
+      }
+
+      .caption {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 26px;
+      }
+
+      .step {
+        position: relative;
+        border-left: 4px solid var(--orange);
+      }
+
+      .step:nth-child(2) {
+        border-left-color: var(--cyan);
+      }
+
+      .step:nth-child(3) {
+        border-left-color: var(--green);
+      }
+
+      .result-table {
+        width: 100%;
+        min-width: 520px;
+        border-collapse: collapse;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper);
+        font-size: 15px;
+      }
+
+      .result-table th,
+      .result-table td {
+        padding: 13px 14px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: middle;
+      }
+
+      .result-table th {
+        color: #3a4756;
+        background: #edf3f8;
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+
+      .result-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .result-table strong {
+        color: var(--navy);
+      }
+
+      .bibtex {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 20px;
+        background: #101821;
+        color: #eaf0f7;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      footer {
+        padding: 38px 0;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        background: #fff;
+        font-size: 14px;
+      }
+
+      @media (max-width: 860px) {
+        .nav {
+          height: auto;
+          padding: 14px 0;
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .navlinks {
+          width: 100%;
+          flex-wrap: wrap;
+          gap: 10px 16px;
+          overflow-x: visible;
+          padding-bottom: 0;
+        }
+
+        .hero-inner {
+          min-height: auto;
+          padding: 36px 0 26px;
+          gap: 24px;
+        }
+
+        h1 {
+          font-size: clamp(34px, 10vw, 46px);
+          line-height: 1;
+        }
+
+        .subtitle {
+          margin-top: 16px;
+          font-size: 16px;
+        }
+
+        .authors {
+          margin-top: 14px;
+        }
+
+        .actions {
+          margin-top: 20px;
+        }
+
+        .hero-figure img {
+          max-height: 170px;
+        }
+
+        .section-head,
+        .grid.three,
+        .grid.two,
+        .flow {
+          grid-template-columns: 1fr;
+        }
+
+        main section {
+          padding: 58px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#">
+          <img src="assets/colab_logo.png" alt="Colab logo">
+          <span>FLIGHT</span>
+        </a>
+        <div class="navlinks">
+          <a href="#benchmark">Benchmark</a>
+          <a href="#dataset">Dataset</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#citation">Citation</a>
+          <a href="https://arxiv.org/abs/2606.06836" target="_blank" rel="noopener">arXiv</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Colab, Beihang University · Meituan · National University of Singapore</p>
+          <h1>Think Like a Pilot: Fine-Grained Long-Horizon UAV Navigation</h1>
+          <p class="subtitle">
+            We introduce <strong>FLIGHT</strong>, a Fine-grained Long-horizon Instruction-Guided benchmark for Hybrid UAV navigation and reasoning Tasks, together with <strong>FLIGHT VLA</strong>, an asynchronous fast&ndash;slow framework for UAV agents that must follow multi-stage language instructions while producing smooth, physically feasible continuous flight commands.
+          </p>
+          <p class="authors">
+            Xiangyi Zheng*, Xiangyu Wang*, Qinan Liao*, Zimu Tang, Yue Liao, Dongyue Lyu, Guodong Wang, Junjie Liu, Si Liu&dagger;
+          </p>
+          <div class="actions" aria-label="Project resources">
+            <a class="button primary" href="https://arxiv.org/abs/2606.06836" target="_blank" rel="noopener">arXiv Paper</a>
+            <a class="button" href="https://github.com/buaa-colalab/FLIGHT" target="_blank" rel="noopener">Code</a>
+            <a class="button" href="https://huggingface.co/datasets/jujujulien/FLIGHT" target="_blank" rel="noopener">Dataset &amp; Models</a>
+            <a class="button" href="#citation">BibTeX</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="assets/overview.png" alt="Overview of the FLIGHT benchmark and FLIGHT VLA framework">
+        </figure>
+      </div>
+    </section>
+
+    <main>
+      <section id="benchmark">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>A benchmark for hybrid UAV navigation and reasoning tasks.</h2>
+            <p class="lede">
+              FLIGHT closes the gap between long-range VLN and fine-grained UAV VLA tasks by combining multi-stage semantic missions with dense 6-DoF trajectory supervision.
+            </p>
+          </div>
+          <div class="grid three">
+            <article class="card">
+              <h3>Long-Horizon Flow</h3>
+              <p>Extends atomic UAV-Flow instructions into compositional missions that combine traversal, translation, approach, orbiting, takeoff, landing, and task termination.</p>
+            </article>
+            <article class="card">
+              <h3>Fine-Grained VLN</h3>
+              <p>Recasts visual-language navigation with dense landmark grounding and continuous action sequences instead of sparse discrete navigation decisions.</p>
+            </article>
+            <article class="card">
+              <h3>Pilot Reasoning</h3>
+              <p>Adds textual supervision that summarizes the current flight state and anticipates the next subgoal, giving VLMs an explicit task-progress signal.</p>
+            </article>
+          </div>
+          <figure class="figure pad" style="margin-top: 28px;">
+            <img src="assets/task_compare.png" alt="Task comparison between FLIGHT, traditional VLN, and UAV-Flow">
+          </figure>
+        </div>
+      </section>
+
+      <section id="dataset">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Dense trajectories, video streams, and language annotations.</h2>
+            <p class="lede">
+              Demonstrations are collected in semantically rich Unrealzoo simulation scenes, aligned with FPV video, UAV state, 6-DoF pose, task semantics, and reasoning texts.
+            </p>
+          </div>
+          <div class="grid three">
+            <article class="card stat">
+              <span class="metric">6,689</span>
+              <h3>Fine-Grained VLN trajectories</h3>
+              <p>Average trajectory length of 154.5 m with continuous actions sampled at 10 Hz.</p>
+            </article>
+            <article class="card stat">
+              <span class="metric">4,099</span>
+              <h3>Long-Horizon Flow trajectories</h3>
+              <p>13,815 action instances with an average of 3.37 subtasks per trajectory.</p>
+            </article>
+            <article class="card stat">
+              <span class="metric">6-DoF</span>
+              <h3>Continuous action supervision</h3>
+              <p>Records position and attitude, then converts adjacent states into relative motion commands.</p>
+            </article>
+          </div>
+          <div class="flow">
+            <article class="card step">
+              <h3>Collect</h3>
+              <p>Human pilots and simple-route planners produce expert UAV trajectories and aligned first-person flight videos.</p>
+            </article>
+            <article class="card step">
+              <h3>Annotate</h3>
+              <p>Motion metadata and segmented video clips guide VLM annotation of task semantics at fine temporal granularity.</p>
+            </article>
+            <article class="card step">
+              <h3>Reason</h3>
+              <p>Pilot Reasoning texts are generated from current and next-step task semantics, then verified for planning consistency.</p>
+            </article>
+          </div>
+          <figure class="figure pad" style="margin-top: 28px;">
+            <img src="assets/data_pipeline.png" alt="FLIGHT data collection and annotation pipeline">
+          </figure>
+          <figure class="figure pad" style="margin-top: 18px;">
+            <img src="assets/dataset_stats.png" alt="FLIGHT dataset statistics">
+          </figure>
+        </div>
+      </section>
+
+      <section id="method">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Fast semantic planning, high-frequency continuous control.</h2>
+            <p class="lede">
+              FLIGHT VLA decouples a low-frequency Streaming Pilot VLM from a high-frequency diffusion action model, allowing long-context reasoning and responsive closed-loop control to coexist.
+            </p>
+          </div>
+          <div class="grid two">
+            <article class="card">
+              <h3>Streaming Pilot VLM</h3>
+              <p>Consumes recent FPV video, UAV state, task instruction, and historical Pilot Reasoning memory to infer task progress and next-step plans.</p>
+            </article>
+            <article class="card">
+              <h3>Diffusion Action Model</h3>
+              <p>Uses real-time visual features, relative UAV state, and the latest semantic feature to generate fine-grained future action chunks.</p>
+            </article>
+          </div>
+          <figure class="figure pad" style="margin-top: 28px;">
+            <img src="assets/framework.png" alt="FLIGHT VLA asynchronous fast-slow framework">
+          </figure>
+        </div>
+      </section>
+
+      <section id="results">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Closed-loop evaluation across long-horizon and fine-grained tasks.</h2>
+            <p class="lede">
+              FLIGHT VLA improves multi-stage task completion, subgoal adherence, terminal control, and UAV video reasoning over representative VLA and VLN baselines.
+            </p>
+          </div>
+          <div class="grid two">
+            <div>
+              <table class="result-table" aria-label="Long-Horizon Flow results">
+                <thead>
+                  <tr>
+                    <th>Long-Horizon Flow</th>
+                    <th>SR</th>
+                    <th>SSR</th>
+                    <th>NDTW</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>OpenVLA-UAV</td>
+                    <td>10.50</td>
+                    <td>30.87</td>
+                    <td>18.02</td>
+                  </tr>
+                  <tr>
+                    <td>Memory VLA</td>
+                    <td>18.50</td>
+                    <td>38.69</td>
+                    <td>16.58</td>
+                  </tr>
+                  <tr>
+                    <td><strong>FLIGHT VLA</strong></td>
+                    <td><strong>59.00</strong></td>
+                    <td><strong>78.97</strong></td>
+                    <td><strong>45.78</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <table class="result-table" aria-label="Fine-Grained VLN results">
+                <thead>
+                  <tr>
+                    <th>Fine-Grained VLN</th>
+                    <th>SR</th>
+                    <th>OSR</th>
+                    <th>NE</th>
+                    <th>IASR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>CMA+LAG</td>
+                    <td>6.5</td>
+                    <td>22.0</td>
+                    <td>52.56</td>
+                    <td>4.5</td>
+                  </tr>
+                  <tr>
+                    <td>NaVid</td>
+                    <td>13.0</td>
+                    <td>25.5</td>
+                    <td>46.69</td>
+                    <td>5.0</td>
+                  </tr>
+                  <tr>
+                    <td><strong>FLIGHT VLA</strong></td>
+                    <td><strong>13.5</strong></td>
+                    <td><strong>37.0</strong></td>
+                    <td><strong>45.52</strong></td>
+                    <td><strong>11.0</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <figure class="figure pad" style="margin-top: 28px;">
+            <img src="assets/results.png" alt="Qualitative visualization of FLIGHT VLA navigation results">
+          </figure>
+          <p class="caption">All metric values are reported as percentages except NE, which is measured in meters.</p>
+        </div>
+      </section>
+
+      <section id="citation">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Citation</h2>
+            <p class="lede">
+              Please cite FLIGHT if this benchmark, dataset, or framework supports your research.
+            </p>
+          </div>
+          <pre class="bibtex"><code>@misc{zheng2026flight,
+  title         = {Think Like a Pilot: Fine-Grained Long-Horizon UAV Navigation},
+  author        = {Zheng, Xiangyi and Wang, Xiangyu and Liao, Qinan and Tang, Zimu and Liao, Yue and Lyu, Dongyue and Wang, Guodong and Liu, Junjie and Liu, Si},
+  year          = {2026},
+  eprint        = {2606.06836},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2606.06836}
+}</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        FLIGHT is developed by Colab, Beihang University, with collaborators from Meituan and the National University of Singapore.
+      </div>
+    </footer>
+  </body>
+</html>
