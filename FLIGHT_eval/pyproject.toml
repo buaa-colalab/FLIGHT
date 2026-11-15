@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gym_unrealcv"
+description = "FLIGHT simulation-side evaluation toolkit (UnrealZoo/UnrealCV based)"
+dynamic = ["version"]
+requires-python = ">=3.10"
+dependencies = [
+    "gym==0.10.9",
+    "matplotlib",
+    "numpy<2",
+    "unrealcv>=1.1.5",
+    "opencv-python",
+    "requests",
+    "pillow",
+    "scipy",
+]
+
+[project.optional-dependencies]
+dev = [
+    "wget",
+    "docker",
+]
+
+[tool.setuptools]
+packages = { find = { include = ["gym_unrealcv*"] } }
+
+[tool.setuptools.dynamic]
+version = { attr = "gym_unrealcv.__version__" }

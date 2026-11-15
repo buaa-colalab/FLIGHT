@@ -8,4 +8,6 @@ with **FLIGHT VLA**, an asynchronous fast–slow vision-language-action framewor
 - **Paper (arXiv):** https://arxiv.org/abs/2606.06836
 - **Dataset:** https://huggingface.co/datasets/jujujulien/FLIGHT
 
-Code COMING SOON……
+## 📢 News
+
+- **[Latest]** FLIGHT Evaluation and Simulation is available 
