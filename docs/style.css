@@ -1,0 +1,80 @@
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Helvetica Neue",Arial,sans-serif;color:#10263b;background:#f7fafb}
+a{color:inherit;text-decoration:none}
+header,.scope,pre{background:#061425;color:white}
+header{overflow:hidden;background:radial-gradient(ellipse at 78% 50%,#123758,transparent 55%),#061425}
+nav,.hero,main,footer{width:min(88%,1160px);margin:auto}
+nav,nav div,.brand,.hero,.links,.hud,.scrub,.bar,.tabs{display:flex;align-items:center}
+nav,.hud,.scrub{justify-content:space-between}
+nav{height:80px;border-bottom:1px solid #ffffff29;font-size:14px;position:relative;z-index:2}
+nav div{gap:30px;color:#c3d3e1}
+.brand{font:bold italic 22px Arial;letter-spacing:2px;gap:8px}
+.hero{position:relative;padding:85px 0 95px}
+.intro{width:49%;position:relative;z-index:1}
+small,em,output{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.4px;color:#08776f}
+header small,span,em,nav a:hover{color:#64f4db}
+h1{font-size:clamp(74px,8.1vw,116px);line-height:.92;letter-spacing:-.068em;margin:27px 0}
+h2{font-size:clamp(32px,4vw,54px);line-height:1.1;letter-spacing:-.045em;margin:18px 0}
+header h2{font-size:clamp(22px,2.15vw,31px);line-height:1.22;font-weight:500;letter-spacing:-.025em}
+p{color:#516479;max-width:780px}
+header p{font-size:15px;color:#bacbda;max-width:480px;margin:26px 0 32px}
+button,.links a{border:1px solid #c4d4df;background:transparent;color:inherit;padding:11px 16px;border-radius:7px;font:600 14px/1.4 Arial;cursor:pointer}
+.links,.tabs{gap:8px;flex-wrap:wrap}
+header button,.links a{border-color:#ffffff47}
+.links a:first-child,header button:hover,.links a:hover{background:#68f3da;color:#061425;border-color:transparent}
+.scene{position:absolute;width:66%;right:-10%;height:100%;top:0}
+canvas{width:100%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 88%,transparent)}
+.hud{position:absolute;bottom:6%;left:23%;right:16%}
+.hud small{color:#acbfd1;font-size:10px}
+.hud button{font-size:12px;padding:7px 12px}
+section,footer{padding:76px 0;border-bottom:1px solid #d3dee6}
+.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;margin-top:38px}
+.frame{background:url(assets/results.png) no-repeat;background-size:672% auto;aspect-ratio:1.4;border-radius:12px}
+h3{font-size:24px;letter-spacing:-.03em;margin:30px 0 8px;line-height:1.25}
+.scrub{gap:14px;margin-top:28px}
+input{width:0;flex:1;accent-color:#08776f}
+button[aria-pressed=true],main button:hover{background:#10263b;color:white}
+.bar{margin-top:36px;color:white;font-size:15px}
+.bar b{width:38%;background:#08776f;padding:8px 18px}
+.bar b+b{width:62%;background:#164977}
+.stats,.pair h3:first-child{margin-top:16px}
+.scope,pre{padding:32px;border-radius:12px;margin:34px 0 0}
+.scope div{display:grid;grid-template-columns:130px 150px auto;align-items:center;padding:16px 0}
+i{height:40px;background:repeating-linear-gradient(90deg,#63f5dc 0 3px,transparent 3px 20%);position:relative}
+.scope div+div i{background:repeating-linear-gradient(90deg,#78b8ff 0 2px,transparent 2px 1%)}
+i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#061425d9);animation:sweep 5s linear infinite}
+@keyframes sweep{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+.paused i:after{animation-play-state:paused}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;margin-top:20px}
+th,td{border-bottom:1px solid #d6e0e6;padding:13px}
+th{font-size:.85em;color:#516479}
+tr>:first-child{text-align:left}
+tbody tr:last-child{background:#d3f6ee;color:#005b50;font-weight:bold}
+.note,footer{font-size:14px}
+.note{margin-bottom:44px}
+pre{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#copy,footer a{float:right}
+footer{padding:30px 0}
+@media(max-width:950px){
+nav div{gap:12px}
+button,.links a{padding:9px;font-size:12px}
+.pair{gap:3%}
+}
+@media(max-width:760px){
+nav{flex-wrap:wrap;height:98px;font-size:12px}
+nav div{order:3;width:100%;justify-content:space-between;gap:0}
+.hero,.pair{display:block}
+.hero,section{padding:44px 0}
+.intro{width:100%}
+h1{font-size:19vw;margin:20px 0}
+.scene{position:relative;width:116%;right:8%;height:96vw;margin:0 0 -28px}
+.hud{left:8%;right:8%;bottom:2%}
+.frame{margin-bottom:20px}
+.scope,pre{padding:16px}
+.scope div{grid-template-columns:1fr auto;gap:10px}
+i{grid-column:1/-1;height:26px}
+td,th{padding:10px 3px}
+table,pre{font-size:13px}
+body{font-size:16px}
+footer a{display:block;float:none}
+}
