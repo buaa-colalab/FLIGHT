@@ -29,7 +29,6 @@ canvas{width:100%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 
 .hud button{font-size:12px;padding:7px 12px}
 section,footer{padding:76px 0;border-bottom:1px solid #d3dee6}
 .pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;margin-top:38px}
-.frame{background:url(assets/results.png) no-repeat;background-size:672% auto;aspect-ratio:1.4;border-radius:12px}
 h3{font-size:24px;letter-spacing:-.03em;margin:30px 0 8px;line-height:1.25}
 .scrub{gap:14px;margin-top:28px}
 input{width:0;flex:1;accent-color:#08776f}
@@ -77,4 +76,23 @@ td,th{padding:10px 3px}
 table,pre{font-size:13px}
 body{font-size:16px}
 footer a{display:block;float:none}
+}
+.mission,.viewer{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+.map{border-radius:14px;overflow:hidden;background:#061425}
+.map svg,#original{display:block}
+.bridge{max-width:100%;padding:16px 24px;background:#e6f4f3;border-left:3px solid #098279;margin:24px 0 64px;color:#15374f}
+.examples h2{font-size:clamp(28px,3.2vw,40px)}
+.viewer{margin-top:24px;grid-template-columns:1.2fr 1fr;align-items:start}
+.frame{width:100%;height:auto;display:block;border-radius:12px;cursor:zoom-in}
+.controls h3{margin:8px 0}
+.controls p{margin:10px 0 24px}
+.cue{padding:20px 22px;background:#0a2137;color:white;border-radius:12px;min-height:208px}
+.cue small{color:#65f2da}
+.cue p{color:#cee1f1;margin-bottom:0}
+.scrub{margin-top:14px}
+@media(max-width:760px){
+  .mission,.viewer{display:block}
+  .controls{margin-top:24px}
+  .cue{min-height:228px}
+  .bridge{margin-bottom:42px}
 }

@@ -95,23 +95,50 @@ requestAnimationFrame(animate)
 
 const slider=$('input'),play=$('#play'),tabs=document.querySelectorAll('.tabs button')
 let task=0,timer
+const flights=[
+  {
+    id:'vln', count:12, title:'From the canal to the storefront',
+    instruction:'Rise from the canal walkway, turn right into the courtyard and cross the plaza toward the arched window with green shutters. Descend toward the dark green storefront.',
+    stages:[
+      [1,'Leave the canal','Gain height beside the red wall. Keep the end of the walkway in view as the courtyard opens up.'],
+      [4,'Turn into the courtyard','Rotate right while moving forward. Bring the open square into view and clear the building corner.'],
+      [7,'Cross the plaza','Use the arched window to guide the approach. Adjust heading as the brick façade fills the camera view.'],
+      [11,'Descend to the storefront','Shift attention from the upper window to the dark storefront. Reduce altitude while keeping the entrance in view.']
+    ]
+  },
+  {
+    id:'flow', count:6, title:'Weave past four landmarks',
+    instruction:'Pass the first tree on the left, then the first utility pole on the right. Pass the second and third trees on the right.',
+    stages:[
+      [1,'Pass the first tree','Move to the left of the trunk. Keep the utility pole ahead in view for the next maneuver.'],
+      [2,'Switch sides at the pole','Shift right across the sidewalk, then straighten the heading as the pole moves to the left edge of the view.'],
+      [4,'Clear the second tree','Track which tree has already been passed. Stay to the right of the next trunk as the road opens up.'],
+      [5,'Pass the third tree','Maintain lateral clearance on the right and continue forward until the final trunk is behind the UAV.']
+    ]
+  }
+]
 function frame(){
-  const n=+slider.value-1
-  const x=[15,153,290,428,565,702][n%6]
-  const y=task?(n<6?172:276):10
-  const el=$('.frame')
-  el.style.backgroundSize='685.5% auto'
-  el.style.backgroundPosition=(100*x/(850-124))+'% '+(100*y/(454-88.57))+'%'
-  $('output').textContent=(n+1)+' / '+slider.max
-  el.setAttribute('aria-label',tabs[task].textContent+' frame '+(n+1)+(task?' in the courtyard sequence':' on the tree-lined street'))
+  const n=Number(slider.value), flight=flights[task]
+  const stage=flight.stages.filter(([start])=>n>=start).length
+  const [,route,control]=flight.stages[stage-1]
+  const image=$('.frame')
+  image.src='assets/flights/'+flight.id+'-'+n+'.jpg'
+  image.alt=flight.title+' — '+route+', frame '+n
+  $('#original').href=image.src
+  $('output').textContent=n+' / '+flight.count
+  $('#phase').textContent='STAGE 0'+stage+' / 04   ·   CONTROL CUE'
+  $('#route').textContent=route
+  $('#control').textContent=control
 }
 function stop(){clearInterval(timer);timer=null;play.textContent='Play ▶'}
 function select(i){
-  stop();task=i;slider.max=i?12:6;slider.value=1
+  const flight=flights[i]
+  stop();task=i;slider.max=flight.count;slider.value=1
   tabs.forEach((tab,j)=>tab.setAttribute('aria-pressed',i===j))
-  $('#goal').textContent=i?'Navigate to the storefront':'Pass landmarks in order'
-  $('#instruction').textContent=i?'Climb from the canal walkway and turn right into the courtyard. Cross the plaza toward the arched window with green shutters, then descend toward the dark green storefront.':'Pass the first tree on the left, then the first utility pole on the right. Pass the second and third trees on the right.'
+  $('#goal').textContent=flight.title
+  $('#instruction').textContent=flight.instruction
   frame()
+  for(let n=2;n<=flight.count;n++)new Image().src='assets/flights/'+flight.id+'-'+n+'.jpg'
 }
 tabs.forEach((tab,i)=>tab.onclick=()=>select(i))
 slider.oninput=()=>{stop();frame()}
@@ -119,7 +146,7 @@ play.onclick=()=>{
   if(timer)return stop()
   if(slider.value===slider.max)slider.value=1
   frame();play.textContent='Pause Ⅱ'
-  timer=setInterval(()=>{slider.stepUp();frame();if(slider.value===slider.max)stop()},900)
+  timer=setInterval(()=>{slider.stepUp();frame();if(slider.value===slider.max)stop()},1800)
 }
 select(0)
 $('#copy').onclick=async()=>{

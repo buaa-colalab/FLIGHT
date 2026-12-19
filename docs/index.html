@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Think Like a Pilot: Benchmark for Fine-Grained Long-Horizon UAV Navigation</title>
 <meta name="description" content="Explore FLIGHT, a benchmark of 10,787 UAV trajectories, and FLIGHT VLA for continuous, language-guided flight.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <header id="top">
 <nav><a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" fill="#62f5dd"><path d="M1 17 31 2 15 31 14 20 25 8 10 18Z"/></svg> FLIGHT</a>
 <div><a href="#benchmark">Benchmark</a><a href="#dataset">Dataset</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
@@ -20,25 +20,46 @@
 <div class="scene"><canvas aria-label="Illustration of a quadcopter navigating a city along a curved route"></canvas><div class="hud"><small>FLIGHT PATH &nbsp; / &nbsp; ILLUSTRATION</small><button id="motion">Pause Ⅱ</button></div></div>
 </div></header>
 <main>
-<section id="benchmark"><small>01 &nbsp; / &nbsp; BENCHMARK</small>
-<h2>Can a UAV follow every step?</h2>
-<p>Getting to the right place is only part of the task. FLIGHT tests whether a UAV can also pass landmarks on the correct side, turn at the right moment and land where instructed. Explore two flights frame by frame.</p>
-<div class="pair">
-<div class="frame" role="img"></div>
-<div class="controls"><div class="tabs"><button aria-pressed="true">Long-Horizon Flow</button><button aria-pressed="false">Fine-Grained VLN</button></div>
-<h3 id="goal"></h3><p id="instruction"></p>
-<div class="scrub"><button id="play">Play ▶</button><input type="range" min="1" value="1" max="6" aria-label="Flight frame"><output></output></div></div></div>
+<section id="benchmark">
+<small>01 &nbsp; / &nbsp; EMBODIED INTELLIGENCE FOR UAVs</small>
+<h2>From city blocks to the last meter</h2>
+<div class="mission">
+<div><p>Imagine a delivery UAV flying across two blocks. It must remember where to turn, find the right courtyard and descend beside the <strong>second mailbox</strong>. Reaching the correct address still leaves a difficult question. Where exactly should it touch down?</p>
+<p>In delivery, inspection and search and rescue, a UAV must keep track of a long mission while continuously adjusting its position and attitude. A turn changes what the camera sees. A small change in heading can put the intended landmark out of view.</p></div>
+<div class="map">
+<svg viewBox="0 0 480 230" role="img" aria-label="Illustrative delivery route crossing two blocks, turning into the courtyard and descending beside the second mailbox">
+<defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" stroke="#234059" fill="none"/></pattern></defs>
+<rect width="480" height="230" fill="url(#grid)"/>
+<g fill="#1d3c56" stroke="#41627c"><path d="M0 65H124V137H0M156 65H268V137H156ZM0 171H124V230H0M156 171H268V230H156ZM304 171H480V230H304Z"/>
+<path d="M305 137V65H381V91H335V137ZM432 65H465V137H432Z" fill="#284c65"/></g>
+<path d="M32 154H262Q286 154 286 130V72Q286 46 310 46H388Q410 46 410 68V130" fill="none" stroke="#61f2d9" stroke-width="3"/>
+<path d="M135 148L149 154L135 160ZM280 109L286 95L292 109ZM404 106L410 118L416 106Z" fill="#61f2d9"/>
+<g fill="#061425" stroke="#61f2d9" stroke-width="2"><circle cx="32" cy="154" r="5"/><circle cx="410" cy="130" r="14"/><circle cx="410" cy="130" r="5"/></g>
+<g fill="#fff" font-family="monospace" font-size="14"><text x="24" y="30">01 / CROSS TWO BLOCKS</text><text x="270" y="30">02 / TURN LEFT</text><text x="315" y="204">03 / LAND AT #2</text><text x="355" y="135">#1</text></g>
+<path d="M410 146V187" stroke="#61f2d9" stroke-dasharray="3 4"/></svg>
+</div></div>
+<p class="bridge"><strong>FLIGHT</strong> tests both abilities in the same flight. Long-Horizon Flow emphasizes the order of maneuvers. Fine-Grained VLN asks the UAV to navigate by landmarks and make precise approaches over longer routes.</p>
+<div class="examples">
+<small>SIMULATED FLIGHTS &nbsp; / &nbsp; SAMPLED FPV FRAMES</small>
+<h2>One instruction, many adjustments</h2>
+<div class="tabs"><button aria-pressed="true">Fine-Grained VLN</button><button aria-pressed="false">Long-Horizon Flow</button></div>
+<div class="pair viewer">
+<div><a id="original" target="_blank" rel="noopener" title="Open original frame"><img class="frame" width="640" height="480" src="assets/flights/vln-1.jpg" alt="Canal walkway"></a>
+<div class="scrub"><button id="play">Play ▶</button><input type="range" min="1" value="1" max="12" aria-label="Flight frame"><output></output></div></div>
+<div class="controls"><small>MISSION</small><h3 id="goal"></h3><p id="instruction"></p>
+<div class="cue"><small id="phase"></small><h3 id="route"></h3><p id="control"></p></div>
+</div></div></div>
 </section>
 <section id="dataset"><small>02 &nbsp; / &nbsp; DATASET</small>
 <h2>10,787 flight trajectories</h2>
-<p>Each flight pairs video with six-degree-of-freedom pose data and language instructions. Pilot Reasoning annotations describe what the UAV has done and what it should do next.</p>
+<p>For each flight, first-person video is synchronized with 3D position and attitude (roll, pitch and yaw). This links a phrase like “turn right into the courtyard” to the sequence of poses that carries the UAV through the turn. Pilot Reasoning annotations track progress and identify the next maneuver.</p>
 <div class="bar"><b>38%</b><b>62%</b></div>
 <div class="pair stats"><div><h3>4,098 · Long-Horizon Flow</h3><p>Eight action categories combine into 13,815 action instances. A route averages 3.37 actions and covers 32.8 m.</p></div>
 <div><h3>6,689 · Fine-Grained VLN</h3><p>Routes average 154.5 m. Sampling continuous controls at 10 Hz yields an average of 475 actions per trajectory.</p></div></div>
 </section>
 <section id="method"><small>03 &nbsp; / &nbsp; FLIGHT VLA</small>
 <h2>Planning and control at two speeds</h2>
-<p>The streaming Pilot VLM remembers the mission while the diffusion action model responds to new observations between planning updates.</p>
+<p>During the courtyard approach, the planner keeps the storefront as the final goal. Between planning updates, the controller uses fresh camera views and pose data to refine the approach.</p>
 <div class="scope"><div> Pilot VLM <em>≈ 0.5–1 Hz</em><i></i></div><div>Action model <em>≈ 10–30 Hz</em><i></i></div></div>
 <div class="pair"><div><h3>Remember the next subgoal</h3><p>The planner reads recent video, UAV states and past reasoning. It writes a short account of progress to memory and sends semantic features to the controller.</p></div><div><h3>Adapt to planning delays</h3><p>The controller combines the latest available plan with live vision and pose. During training, delays of 0 to 3 seconds teach it to fly with older planning features.</p></div></div>
 </section>
@@ -71,4 +92,4 @@
   url           = {https://arxiv.org/abs/2606.06836}
 }</code></pre>
 </section></main><footer>Colab, Beihang University · Meituan · National University of Singapore <a href="#top">Top ↑</a></footer>
-<script src="flight.js"></script></html>
+<script src="flight.js?v=2"></script></html>
